@@ -110,7 +110,7 @@ nav button.active::after{
     background-color: #c0c1f9;
 }
 
-#input{
+.input{
     margin-bottom: 10px;
     width: 200px;
     height: 25px;
