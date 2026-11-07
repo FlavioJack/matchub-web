@@ -8,7 +8,7 @@ const teamNameInput = document.querySelector('.team-input');
 const addTeamBtn = document.querySelector('.add-team-btn');
 const delTeamBtn = document.querySelector('.del-team-btn');
 const delAllTeamsBtn = document.querySelector('.del-allteams-btn');
-const teamsList = document.querySelector('.team-list');
+const teamsList = document.querySelector('.teams-list');
 
 const firstId = 1;
 
@@ -45,11 +45,21 @@ function renderPlayers(){
 }
 
 function renderTeams(){
-
+    teamsList.textContent = "";
+    S.teams.forEach(t => {
+        const newItem = document.createElement('LI');
+        newItem.setAttribute("data-id", t.id);
+        newItem.innerHTML = `
+            ${t.name}
+            <input type="checkbox" class="checkbox">
+        `;
+        teamsList.appendChild(newItem);
+    });
 }
 
 function render(){
     renderPlayers();
+    renderTeams();
     console.log(S);
 }
 
