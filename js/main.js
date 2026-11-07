@@ -1,8 +1,14 @@
-const playerNameInput = document.querySelector('#input');
+const playerNameInput = document.querySelector('.player-input');
 const addPlayerBtn = document.querySelector('.add-player-btn');
 const delPlayerBtn = document.querySelector('.del-player-btn');
-const delAllPlayersBtn = document.querySelector('.del-all-btn');
+const delAllPlayersBtn = document.querySelector('.del-allplayers-btn');
 const playersList = document.querySelector('.players-list');
+
+const teamNameInput = document.querySelector('.team-input');
+const addTeamBtn = document.querySelector('.add-team-btn');
+const delTeamBtn = document.querySelector('.del-team-btn');
+const delAllTeamsBtn = document.querySelector('.del-allteams-btn');
+const teamsList = document.querySelector('.team-list');
 
 const firstId = 1;
 
@@ -11,10 +17,17 @@ const S = {
     players: [],
     teams: [],
     matches: [],
-    nextId: firstId
+    nextPlayerId: firstId,
+    nextTeamId: firstId
 }
 
-// -------- FUNCTIONS --------
+
+
+
+
+// ---------------------------------
+// ----------- FUNCTIONS -----------
+// ---------------------------------
 
 // Graphics
 function renderPlayers(){
@@ -31,14 +44,24 @@ function renderPlayers(){
     });
 }
 
+function renderTeams(){
+
+}
+
 function render(){
     renderPlayers();
     console.log(S);
 }
 
 // Logic
+
+/*========.PLAYERS ========*/
+
 function createPlayer(pname){
-    S.players.push({id: S.nextId++, name: pname});
+    S.players.push({
+        id: S.nextPlayerId++, 
+        name: pname
+    });
 }
 
 function deletePlayers(pidList){
@@ -54,10 +77,33 @@ function deletePlayers(pidList){
 
 function deleteAllPlayers(){
     S.players.length = 0; // svuota array
-    S.nextId = firstId; // reset del nextId
+    S.nextPlayerId = firstId; // reset del nextId
 }
 
+/*======== TEAMS ========*/
+
+function createTeam(tname){
+    S.teams.push({
+        id: S.nextTeamId++,
+        name: tname,
+        players: [],
+    });
+}
+
+function deleteAllTeams(){
+    S.teams.length = 0; // svuota array
+    S.nextTeamId = firstId; // reset del nextId
+}
+
+
+
+
+
+// ---------------------------------
 // -------- EVENTS HANDLERS --------
+// ---------------------------------
+
+/*======== PLAYERS ========*/
 
 playerNameInput.addEventListener("keydown",(event)=>{
     if(event.key == "Enter"){
@@ -88,17 +134,39 @@ delPlayerBtn.addEventListener("click", ()=>{
         }
     }
     deletePlayers(itemsToDelete);
-    /*
-    itemsToDelete.forEach(i=>{
-        deletePlayers(i);
-    })
-    */
     render();
 
 });
 
 delAllPlayersBtn.addEventListener("click", ()=>{
     deleteAllPlayers();
+    render();
+});
+
+/*========.TEAMS ========*/
+
+teamNameInput.addEventListener("keydown",(event)=>{
+    if(event.key == "Enter"){
+        const newTeam = teamNameInput.value.trim();
+        if(newTeam == "") return;
+        createTeam(newTeam);
+        render();
+        teamNameInput.value = "";
+        teamNameInput.focus();
+    }
+});
+
+addTeamBtn.addEventListener("click", ()=>{
+    const newTeam = teamNameInput.value.trim();
+    if(newTeam == "") return;
+    createTeam(newTeam);
+    render();
+    teamNameInput.value = "";
+    teamNameInput.focus();
+});
+
+delAllTeamsBtn.addEventListener("click", ()=>{
+    deleteAllTeams();
     render();
 });
 
