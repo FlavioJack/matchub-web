@@ -100,6 +100,17 @@ function createTeam(tname){
     });
 }
 
+function deleteTeams(tidList){
+    // da capire come funziona .filter
+    // S.players = S.players.filter(p => !pidList.includes(p.id));
+    tidList.forEach(tid=>{
+        const i = S.teams.findIndex(t => t.id === tid);
+        if(i !== -1){
+            S.teams.splice(i, 1);
+        }
+    });
+}
+
 function deleteAllTeams(){
     S.teams.length = 0; // svuota array
     S.nextTeamId = firstId; // reset del nextId
@@ -173,6 +184,19 @@ addTeamBtn.addEventListener("click", ()=>{
     render();
     teamNameInput.value = "";
     teamNameInput.focus();
+});
+
+delTeamBtn.addEventListener("click", ()=>{
+    const itemsToDelete = [];
+
+    for(const li of teamsList.children){ 
+        if(li.querySelector(".checkbox").checked){
+            itemsToDelete.push(Number(li.dataset.id));
+        }
+    }
+    deleteTeams(itemsToDelete);
+    render();
+
 });
 
 delAllTeamsBtn.addEventListener("click", ()=>{
