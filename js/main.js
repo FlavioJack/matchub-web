@@ -12,6 +12,8 @@ const teamsList = document.querySelector('.teams-list');
 
 const matchNameInput = document.querySelector('.match-input');
 const dateInput = document.querySelector(".match-date");
+const t1Selector = document.querySelector(".team1-selector");
+const t2Selector = document.querySelector(".team2-selector");
 const addMatchBtn = document.querySelector('.add-match-btn');
 const delMatchBtn = document.querySelector('.del-match-btn');
 const delAllMatchesBtn = document.querySelector('.del-allmatches-btn');
@@ -31,9 +33,6 @@ const S = {
     nextTeamId: firstId,
     nextMatchId: firstId
 }
-
-
-
 
 
 // ---------------------------------
@@ -73,7 +72,7 @@ function renderTeams(){
 
 function renderMatches(){
     matchesList.textContent = "";
-    S.matches.forEach(m =>{
+    S.matches.forEach(m => {
         const newItem = document.createElement('LI');
         newItem.setAttribute();
         newItem.innerHTML = `
@@ -83,11 +82,27 @@ function renderMatches(){
         matchesList.appendChild(newItem);
     });
 }
+ 
+function updateTeamSelector(){
+    // empty selectors
+    t1Selector.length = 1;
+    t2Selector.length = 1;
+    // iterate teams to fill selectors
+    S.teams.forEach(t => {
+        const option = document.createElement('OPTION');
+        option.value = t.id;
+        option.textContent = t.name;
+        t1Selector.appendChild(option);
+        t2Selector.appendChild(option.cloneNode(true));
+    });
+}
+
+//show-selected-team
 
 function render(){
     renderPlayers();
     renderTeams();
-    renderMatches();
+    //renderMatches();
     console.log(S);
 }
 
@@ -150,10 +165,11 @@ function deleteAllTeams(){
 
 /*======== MATCHES ========*/
 
-function createMatch(mname){
+function createMatch(mname, t1, t2){
     S.matches.push({
         id: S.nextMatchId++,
-        teams: [],
+        name: mname,
+        teams: [t1, t2],
         date: new Date(dateInput.value)
     });
 }
@@ -211,6 +227,7 @@ teamNameInput.addEventListener("keydown",(event)=>{
         const newTeam = teamNameInput.value.trim();
         if(newTeam == "") return;
         createTeam(newTeam);
+        updateTeamSelector();
         render();
         teamNameInput.value = "";
         teamNameInput.focus();
@@ -221,9 +238,64 @@ addTeamBtn.addEventListener("click", ()=>{
     const newTeam = teamNameInput.value.trim();
     if(newTeam == "") return;
     createTeam(newTeam);
+    updateTeamSelector();
     render();
     teamNameInput.value = "";
     teamNameInput.focus();
+});
+
+delTeamBtn.addEventListener("click", ()=>{
+    const itemsToDelete = [];
+    for(const li of teamsList.children){ 
+        if(li.querySelector(".checkbox").checked){
+            itemsToDelete.push(Number(li.dataset.id));
+        }
+    }
+    deleteTeams(itemsToDelete);
+    render();
+});
+
+delAllTeamsBtn.addEventListener("click", ()=>{
+    deleteAllTeams();
+    render();
+});
+
+
+/*======== MATCHES ========*/
+
+matchNameInput.addEventListener("keydown",(event)=>{
+    if(event.key == "Enter"){
+        const newMatch = matchNameInput.value.trim();
+        const foundTeam1 = S.teams.find(t => String(t.id) === t1Selector.value);
+        const foundTeam2 = S.teams.find(t => String(t.id) === t2Selector.value);
+        if(newMatch == ""){
+            newMatch = foundTeam1.name + " vs " + foundTeam2.name;
+        }
+        createMatch(newMatch, foundTeam1, foundTeam2);
+        render();
+        matchNameInput.value = "";
+        matchNameInput.focus();
+    }
+});
+
+addMatchBtn.addEventListener("click", ()=>{
+    let newMatch = matchNameInput.value.trim();
+    const foundTeam1 = S.teams.find(t => String(t.id) === t1Selector.value);
+    const foundTeam2 = S.teams.find(t => String(t.id) === t2Selector.value);
+    if(newMatch == ""){
+        newMatch = foundTeam1.name + " vs " + foundTeam2.name;
+    }
+    createMatch(newMatch, foundTeam1, foundTeam2);
+    render();
+    matchNameInput.value = "";
+    matchNameInput.focus();
+});
+
+t1Selector.addEventListener("change", () => {
+  
+});
+t2Selector.addEventListener("change", () => {
+  
 });
 
 delTeamBtn.addEventListener("click", ()=>{
@@ -243,6 +315,3 @@ delAllTeamsBtn.addEventListener("click", ()=>{
     deleteAllTeams();
     render();
 });
-
-
-//
