@@ -10,9 +10,18 @@ const delTeamBtn = document.querySelector('.del-team-btn');
 const delAllTeamsBtn = document.querySelector('.del-allteams-btn');
 const teamsList = document.querySelector('.teams-list');
 
+const matchNameInput = document.querySelector('.match-input');
+const addMatchBtn = document.querySelector('.add-match-btn');
+const delMatchBtn = document.querySelector('.del-match-btn');
+const delAllMatchesBtn = document.querySelector('.del-allmatches-btn');
+const matchesList = document.querySelector('.matches-list');
+
 const firstId = 1;
 
-// MAIN DATA STRUCTURE
+// ---------------------------------
+// ------ MAIN DATA STRUCTURE ------
+// ---------------------------------
+ 
 const S = {
     players: [],
     teams: [],
@@ -29,7 +38,10 @@ const S = {
 // ----------- FUNCTIONS -----------
 // ---------------------------------
 
-// Graphics
+/* ******************** */
+/* ***** Graphics ***** */
+/* ******************** */
+
 function renderPlayers(){
     playersList.textContent = "";
     S.players.forEach(p => {
@@ -63,9 +75,13 @@ function render(){
     console.log(S);
 }
 
-// Logic
 
-/*========.PLAYERS ========*/
+
+/* ***************** */
+/* ***** Logic ***** */
+/* ***************** */
+
+/*======== PLAYERS ========*/
 
 function createPlayer(pname){
     S.players.push({
@@ -104,16 +120,16 @@ function deleteTeams(tidList){
     // da capire come funziona .filter
     // S.players = S.players.filter(p => !pidList.includes(p.id));
     tidList.forEach(tid=>{
-        const i = S.teams.findIndex(t => t.id === tid);
-        if(i !== -1){
-            S.teams.splice(i, 1);
+        const indexes = S.teams.findIndex(t => t.id === tid);
+        if(indexes !== -1){
+            S.teams.splice(indexes, 1); // delete team item
         }
     });
 }
 
 function deleteAllTeams(){
-    S.teams.length = 0; // svuota array
-    S.nextTeamId = firstId; // reset del nextId
+    S.teams.length = 0; // empty array
+    S.nextTeamId = firstId; // reset nextId
 }
 
 
@@ -164,7 +180,7 @@ delAllPlayersBtn.addEventListener("click", ()=>{
     render();
 });
 
-/*========.TEAMS ========*/
+/*======== TEAMS ========*/
 
 teamNameInput.addEventListener("keydown",(event)=>{
     if(event.key == "Enter"){
