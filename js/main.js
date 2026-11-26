@@ -1,3 +1,11 @@
+/*
+    to-do
+    change handler che aggiorna i select per disabilitare un team quando selezionato
+    quando creo un team devo associare i players
+    elimina match 
+    render di match
+*/
+
 const playerNameInput = document.querySelector('.player-input');
 const addPlayerBtn = document.querySelector('.add-player-btn');
 const delPlayerBtn = document.querySelector('.del-player-btn');
