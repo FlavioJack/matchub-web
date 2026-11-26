@@ -265,7 +265,7 @@ delAllTeamsBtn.addEventListener("click", ()=>{
 
 matchNameInput.addEventListener("keydown",(event)=>{
     if(event.key == "Enter"){
-        const newMatch = matchNameInput.value.trim();
+        let newMatch = matchNameInput.value.trim();
         const foundTeam1 = S.teams.find(t => String(t.id) === t1Selector.value);
         const foundTeam2 = S.teams.find(t => String(t.id) === t2Selector.value);
         if(newMatch == ""){
