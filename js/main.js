@@ -11,6 +11,7 @@ const delAllTeamsBtn = document.querySelector('.del-allteams-btn');
 const teamsList = document.querySelector('.teams-list');
 
 const matchNameInput = document.querySelector('.match-input');
+const dateInput = document.querySelector(".match-date");
 const addMatchBtn = document.querySelector('.add-match-btn');
 const delMatchBtn = document.querySelector('.del-match-btn');
 const delAllMatchesBtn = document.querySelector('.del-allmatches-btn');
@@ -27,7 +28,8 @@ const S = {
     teams: [],
     matches: [],
     nextPlayerId: firstId,
-    nextTeamId: firstId
+    nextTeamId: firstId,
+    nextMatchId: firstId
 }
 
 
@@ -69,9 +71,23 @@ function renderTeams(){
     });
 }
 
+function renderMatches(){
+    matchesList.textContent = "";
+    S.matches.forEach(m =>{
+        const newItem = document.createElement('LI');
+        newItem.setAttribute();
+        newItem.innerHTML = `
+            ${m.name}
+            <input type="checkbox" class="checkbox">
+        `;
+        matchesList.appendChild(newItem);
+    });
+}
+
 function render(){
     renderPlayers();
     renderTeams();
+    renderMatches();
     console.log(S);
 }
 
@@ -132,7 +148,15 @@ function deleteAllTeams(){
     S.nextTeamId = firstId; // reset nextId
 }
 
+/*======== MATCHES ========*/
 
+function createMatch(mname){
+    S.matches.push({
+        id: S.nextMatchId++,
+        teams: [],
+        date: new Date(dateInput.value)
+    });
+}
 
 
 
