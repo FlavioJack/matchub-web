@@ -1,7 +1,7 @@
 /*
     to-do:
 
-    -quando creo un team devo associare i players
+    -quando creo un team il dropdown si resetta
     -elimina match 
     -render di match
 */
