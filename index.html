@@ -25,7 +25,7 @@
 
         <main>
             
-            <div class="box">
+            <div id="player-section" class="box">
                 <div class = "button-wrap">
                     <button class="button add-player-btn" title="Aggiungi giocatore">Aggiungi giocatore</button>
                     <button class="button del-player-btn" title="Elimina selezionati">Elimina selezionati</button>
@@ -36,18 +36,29 @@
                     
                 </ul>
             </div>
-            <div class="box">
+
+            <div id="team-section" class="box">
                 <div class = "button-wrap">
                     <button class="button add-team-btn" title="Crea squadra">Crea squadra</button>
                     <button class="button del-team-btn" title="Elimina selezionati">Elimina selezionati</button>
                     <button class="button del-allteams-btn" title="Elimina tutti">Elimina tutti</button>
                 </div>
-                <input type="text" class="input team-input" name="team-input" placeholder="name">
+                <div class="input-wrap">
+                    <input type="text" class="input team-input" name="team-input" placeholder="name">
+                    <details class="players-dropdown">
+                        <summary>Seleziona giocatori</summary>
+                        <div class="players-list-container">
+                            <label><input type="checkbox" value="1" /> Mario Rossi</label>
+                            
+                        </div>
+                    </details>
+                </div>
                 <ul class="list teams-list">
                     
                 </ul>
             </div>
-            <div class="box">
+
+            <div id="match-section" class="box">
                 <div class = "button-wrap">
                     <button class="button add-match-btn" title="Crea partita">Crea partita</button>
                     <button class="button del-match-btn" title="Elimina selezionati">Elimina selezionati</button>
@@ -57,7 +68,6 @@
                     <input type="text" class="input match-input" name="match-input" placeholder="name">
                     <input type="datetime-local" class="input match-date">
                 </div>
-                    
                 <div class="select-wrap">
                     <select class="input team1-selector" name="teams-1" >
                         <option value="" disabled selected>Seleziona squadra 1...</option>
