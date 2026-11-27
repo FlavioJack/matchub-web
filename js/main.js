@@ -1,7 +1,7 @@
 /*
     to-do:
-
-    -quando creo un team il dropdown si resetta
+    - .closest() per modifica team tramite event delegation
+    -gestire classe checkbox (confusione), gestire stile
     -elimina match 
     -render di match
 */
@@ -17,7 +17,8 @@ const addTeamBtn = document.querySelector('.add-team-btn');
 const delTeamBtn = document.querySelector('.del-team-btn');
 const delAllTeamsBtn = document.querySelector('.del-allteams-btn');
 const teamsList = document.querySelector('.teams-list');
-const playersDropdown = document.querySelector(".players-list-container");
+const playersDetails = document.querySelector('.players-details');
+const playersDropdown = document.querySelector(".players-dropdown");
 
 const matchNameInput = document.querySelector('.match-input');
 const dateInput = document.querySelector(".match-date");
@@ -118,11 +119,21 @@ function renderPlayerDropdown(){
     });
 }
 
+function resetDetailsDropdownMenu(){
+    playersDetails.querySelectorAll('.input[type="checkbox"]')
+    .forEach((checkbox) => {
+        checkbox.checked = false;
+    });
+
+    playersDetails.open = false;
+}
+
 function render(){
     renderPlayers();
     renderPlayerDropdown();
     renderTeams();
     renderTeamSelector();
+    resetDetailsDropdownMenu();
     //renderMatches();
     console.log(S);
 }
