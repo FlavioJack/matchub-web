@@ -1,9 +1,9 @@
 /*
-    to-do
-    change handler che aggiorna i select per disabilitare un team quando selezionato
-    quando creo un team devo associare i players
-    elimina match 
-    render di match
+    to-do:
+
+    -quando creo un team devo associare i players
+    -elimina match 
+    -render di match
 */
 
 const playerNameInput = document.querySelector('.player-input');
@@ -299,11 +299,22 @@ addMatchBtn.addEventListener("click", ()=>{
     matchNameInput.focus();
 });
 
-t1Selector.addEventListener("change", () => {
-  
+t1Selector.addEventListener("change", (event) => {
+    const selectedOptId = event.target.value;
+    Array.from(t2Selector.options).forEach(opt => {
+        if(!opt.value)
+            return;
+        opt.disabled = selectedOptId === opt.value;
+    });
 });
-t2Selector.addEventListener("change", () => {
-  
+
+t2Selector.addEventListener("change", (event) => {
+    const selectedOptId = event.target.value;
+    Array.from(t1Selector.options).forEach(opt => {
+        if(!opt.value)
+            return;
+        opt.disabled = selectedOptId === opt.value;
+    });
 });
 
 delTeamBtn.addEventListener("click", ()=>{
