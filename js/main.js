@@ -17,6 +17,7 @@ const addTeamBtn = document.querySelector('.add-team-btn');
 const delTeamBtn = document.querySelector('.del-team-btn');
 const delAllTeamsBtn = document.querySelector('.del-allteams-btn');
 const teamsList = document.querySelector('.teams-list');
+const playersDropdown = document.querySelector(".players-list-container");
 
 const matchNameInput = document.querySelector('.match-input');
 const dateInput = document.querySelector(".match-date");
@@ -91,7 +92,7 @@ function renderMatches(){
     });
 }
  
-function updateTeamSelector(){
+function renderTeamSelector(){
     // empty selectors
     t1Selector.length = 1;
     t2Selector.length = 1;
@@ -105,11 +106,23 @@ function updateTeamSelector(){
     });
 }
 
-//show-selected-team
+function renderPlayerDropdown(){
+    playersDropdown.textContent = "";
+    S.players.forEach(p => {
+        const label = document.createElement('LABEL');
+        label.innerHTML = `
+            <input type="checkbox" value="${p.id}" /> 
+            ${p.name}
+        `;
+        playersDropdown.appendChild(label);
+    });
+}
 
 function render(){
     renderPlayers();
+    renderPlayerDropdown();
     renderTeams();
+    renderTeamSelector();
     //renderMatches();
     console.log(S);
 }
@@ -235,7 +248,6 @@ teamNameInput.addEventListener("keydown",(event)=>{
         const newTeam = teamNameInput.value.trim();
         if(newTeam == "") return;
         createTeam(newTeam);
-        updateTeamSelector();
         render();
         teamNameInput.value = "";
         teamNameInput.focus();
@@ -246,7 +258,6 @@ addTeamBtn.addEventListener("click", ()=>{
     const newTeam = teamNameInput.value.trim();
     if(newTeam == "") return;
     createTeam(newTeam);
-    updateTeamSelector();
     render();
     teamNameInput.value = "";
     teamNameInput.focus();
