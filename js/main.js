@@ -11,8 +11,7 @@
     una data classe, se target non è il pulsante ma un oggetto annidato
     lui nella gerarchia sale fino a che non trova elemento con quella classe.
     
-
-    -gestire classe checkbox (confusione), gestire stile
+    -aggiungere players al team
     -controllare quando serve arrayfrom
     -elimina match 
     -render di match
@@ -192,7 +191,7 @@ function createTeam(tname){
     S.teams.push({
         id: S.nextTeamId++,
         name: tname,
-        players: [],
+        players: []
     });
 }
 
@@ -210,6 +209,23 @@ function deleteTeams(tidList){
 function deleteAllTeams(){
     S.teams.length = 0; // empty array
     S.nextTeamId = firstId; // reset nextId
+}
+
+function getSelectedPlayers(){
+    const ids = Array.from(
+        playersDropdown.querySelectorAll('.checkbox:checked')
+    ).map((cb)=>Number(cb.value));
+
+    const selPlayers = [];
+
+    ids.forEach(pid => { 
+        const i = S.players.findIndex(p => p.id === pid);
+        if (i!==-1){
+            selPlayers.push(S.players[i]);   
+        }
+    });
+
+    return selPlayers;
 }
 
 /*======== MATCHES ========*/
@@ -275,6 +291,7 @@ teamNameInput.addEventListener("keydown",(event)=>{
     if(event.key == "Enter"){
         const newTeam = teamNameInput.value.trim();
         if(newTeam == "") return;
+
         createTeam(newTeam);
         render();
         teamNameInput.value = "";
