@@ -1,7 +1,19 @@
 /*
     to-do:
-    - .closest() per modifica team tramite event delegation
+    - Modifica team: creo team con accanto pulsante modifica,
+    tramite event delegation io ogni team con il pulsante 
+    lo creo dentro un container sempre presente nel dom. 
+    Quando clicco il pulsante, si attiva il listener collegato
+    al container e non al pulsante (event delegation) e quindi tramite 
+    event.target individuo il pulsante che ho premuto che contiene anche 
+    (tramite setAttribute) un data-id e quindi risalgo al team.
+    closest() mi serve per individuare il primo elemento con 
+    una data classe, se target non è il pulsante ma un oggetto annidato
+    lui nella gerarchia sale fino a che non trova elemento con quella classe.
+    
+
     -gestire classe checkbox (confusione), gestire stile
+    -controllare quando serve arrayfrom
     -elimina match 
     -render di match
 */
@@ -59,10 +71,11 @@ function renderPlayers(){
         const newItem = document.createElement('LI');
         newItem.setAttribute("data-id", p.id);
         newItem.innerHTML = `
-            ${p.name}
-            <input type="checkbox" class="checkbox">
+            <label>
+                <input type="checkbox" class="checkbox">
+                ${p.name}
+            </label>
         `;
-        //newItem.textContent = p.name;
         playersList.appendChild(newItem);
     });
 }
@@ -73,8 +86,10 @@ function renderTeams(){
         const newItem = document.createElement('LI');
         newItem.setAttribute("data-id", t.id);
         newItem.innerHTML = `
-            ${t.name}
-            <input type="checkbox" class="checkbox">
+            <label>
+                <input type="checkbox" class="checkbox">
+                ${t.name}
+            </label>
         `;
         teamsList.appendChild(newItem);
     });
@@ -86,8 +101,10 @@ function renderMatches(){
         const newItem = document.createElement('LI');
         newItem.setAttribute();
         newItem.innerHTML = `
-            ${m.name}
-            <input type="checkbox" class="checkbox">
+            <label>
+                <input type="checkbox" class="checkbox">
+                ${m.name}
+            </label>
         `;
         matchesList.appendChild(newItem);
     });
@@ -112,7 +129,7 @@ function renderPlayerDropdown(){
     S.players.forEach(p => {
         const label = document.createElement('LABEL');
         label.innerHTML = `
-            <input type="checkbox" value="${p.id}" /> 
+            <input type="checkbox" value="${p.id} class="checkbox"" /> 
             ${p.name}
         `;
         playersDropdown.appendChild(label);
