@@ -11,7 +11,7 @@
     una data classe, se target non è il pulsante ma un oggetto annidato
     lui nella gerarchia sale fino a che non trova elemento con quella classe.
     
-    -aggiungere players al team
+    -implementare modo per vedere players del team
     -controllare quando serve arrayfrom
     -elimina match 
     -render di match
@@ -60,6 +60,7 @@ const S = {
 // ----------- FUNCTIONS -----------
 // ---------------------------------
 
+
 /* ******************** */
 /* ***** Graphics ***** */
 /* ******************** */
@@ -89,6 +90,7 @@ function renderTeams(){
                 <input type="checkbox" class="checkbox">
                 ${t.name}
             </label>
+            <input type="button" value="Modifica" class="item-btn">
         `;
         teamsList.appendChild(newItem);
     });
@@ -300,7 +302,7 @@ teamNameInput.addEventListener("keydown",(event)=>{
 addTeamBtn.addEventListener("click", ()=>{
     const newTeam = teamNameInput.value.trim();
     if(newTeam == "") return;
-    createTeam(newTeam);
+    createTeam(newTeam, getSelectedPlayers());
     render();
     teamNameInput.value = "";
     teamNameInput.focus();
@@ -371,20 +373,4 @@ t2Selector.addEventListener("change", (event) => {
     });
 });
 
-delTeamBtn.addEventListener("click", ()=>{
-    const itemsToDelete = [];
 
-    for(const li of teamsList.children){ 
-        if(li.querySelector(".checkbox").checked){
-            itemsToDelete.push(Number(li.dataset.id));
-        }
-    }
-    deleteTeams(itemsToDelete);
-    render();
-
-});
-
-delAllTeamsBtn.addEventListener("click", ()=>{
-    deleteAllTeams();
-    render();
-});
