@@ -101,7 +101,7 @@ nav button.active::after{
   border-radius: 2px;
 }
 
-.button{
+.section-nav-btn{
     padding: 6px;
 
     font-size: 16px;
@@ -113,8 +113,26 @@ nav button.active::after{
     cursor: pointer;
 }
 
-.button:hover{
+.section-nav-btn:hover{
     background-color: #c0c1f9;
+}
+
+.item-btn{
+    background-color: #eb9999;
+    border: 1px solid black;
+    border-radius: 2px;
+    padding: 3px;
+    font-size: 12px;
+    margin-left: 30px;
+}
+.item-btn:hover{
+    background-color: #ffbebe;
+    
+}
+
+.teams-list li{
+    display: flex;
+    align-items: center;
 }
 
 .input{
