@@ -128,7 +128,7 @@ function renderPlayerDropdown(){
     S.players.forEach(p => {
         const label = document.createElement('LABEL');
         label.innerHTML = `
-            <input type="checkbox" value="${p.id} class="checkbox"" /> 
+            <input type="checkbox" value="${p.id}" class="checkbox"> 
             ${p.name}
         `;
         playersDropdown.appendChild(label);
@@ -187,11 +187,11 @@ function deleteAllPlayers(){
 
 /*======== TEAMS ========*/
 
-function createTeam(tname){
+function createTeam(tname, players){
     S.teams.push({
         id: S.nextTeamId++,
         name: tname,
-        players: []
+        players: players
     });
 }
 
@@ -224,7 +224,6 @@ function getSelectedPlayers(){
             selPlayers.push(S.players[i]);   
         }
     });
-
     return selPlayers;
 }
 
@@ -291,8 +290,7 @@ teamNameInput.addEventListener("keydown",(event)=>{
     if(event.key == "Enter"){
         const newTeam = teamNameInput.value.trim();
         if(newTeam == "") return;
-
-        createTeam(newTeam);
+        createTeam(newTeam, getSelectedPlayers());
         render();
         teamNameInput.value = "";
         teamNameInput.focus();
