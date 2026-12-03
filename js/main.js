@@ -91,6 +91,7 @@ function renderTeams(){
                 ${t.name}
             </label>
             <input type="button" value="Modifica" class="item-btn">
+            <input type="button" value="Mostra" class="item-btn">
         `;
         teamsList.appendChild(newItem);
     });
@@ -324,6 +325,23 @@ delAllTeamsBtn.addEventListener("click", ()=>{
     render();
 });
 
+// handle teams items buttons (edit and show buttons) events
+teamsList.addEventListener("click", (event)=>{
+    const btn = event.target.closest(".item-btn");
+    if (!btn) return;
+    const li = btn.closest('li')
+    if (!li) return;
+
+    const teamId = Number(li.dataset.id);
+
+    if (btn.value === "Mostra"){
+        // logica Mostra per `team`
+    }
+    else if (btn.value === "Modifica"){
+        // logica Modifica per `team`
+    }
+});
+
 
 /*======== MATCHES ========*/
 
@@ -372,5 +390,7 @@ t2Selector.addEventListener("change", (event) => {
         opt.disabled = selectedOptId === opt.value;
     });
 });
+
+
 
 
