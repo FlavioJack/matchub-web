@@ -45,6 +45,10 @@ nav{
     justify-content: center;
 }
 
+h3{
+    font-size: 15px;
+}
+
 .logo{
     background-color: transparent;
     font-family: 'Rubik Storm', sans-serif;
@@ -63,7 +67,7 @@ nav{
 }
 
 .list{
-    width: 60%;
+    /* width: 60%; */
     overflow-y: scroll;
     padding: 8px;
 }
@@ -128,6 +132,22 @@ nav button.active::after{
 .item-btn:hover{
     background-color: #ffbebe;
     
+}
+
+.team-second-container{
+    display: flex;
+    justify-content:flex-end;
+    width: 100%;
+    overflow: auto;
+}
+
+#players-team-list{
+    overflow-y: scroll;
+    padding: 8px;
+}
+
+#players-team-list ul{
+    padding-left: 20px;
 }
 
 .teams-list li{
