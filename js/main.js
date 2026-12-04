@@ -1,5 +1,4 @@
 /*
-    to-do:
     - Modifica team: creo team con accanto pulsante modifica,
     tramite event delegation io ogni team con il pulsante 
     lo creo dentro un container sempre presente nel dom. 
@@ -11,10 +10,17 @@
     una data classe, se target non è il pulsante ma un oggetto annidato
     lui nella gerarchia sale fino a che non trova elemento con quella classe.
     
-    -implementare modo per vedere players del team
-    -controllare quando serve arrayfrom
-    -elimina match 
-    -render di match
+    DA IMPLEMENTARE:
+    - modifica team
+    - implementare modo per vedere players del team
+    - elimina match 
+    - render di match
+    FIXES:
+    - inserire return in tutte le funzioni
+    - controllare quando serve arrayfrom
+    - quando cancello i giocatori, rimangono i riferimenti nei team
+    - sistemare contenuto team section che si comporta in modo anomalo quando il nome del team è lungo
+    - l'elenco dei giocatori in squadra rimane anche se cancello la squadra
 */
 
 const playerNameInput = document.querySelector('.player-input');
@@ -28,6 +34,7 @@ const addTeamBtn = document.querySelector('.add-team-btn');
 const delTeamBtn = document.querySelector('.del-team-btn');
 const delAllTeamsBtn = document.querySelector('.del-allteams-btn');
 const teamsList = document.querySelector('.teams-list');
+const teamPlayersList = document.querySelector('#team-players-list');
 const playersDetails = document.querySelector('.players-details');
 const playersDropdown = document.querySelector(".players-dropdown");
 
@@ -147,6 +154,19 @@ function resetDetailsDropdownMenu(){
     playersDetails.open = false;
 }
 
+function renderPlayersOfTeam(team){
+    const players = team.players;
+    teamPlayersList.textContent = "";
+    document.querySelector('#team-players-container h3').textContent = `
+        Giocatori ${team.name}
+    `;
+    players.forEach((p)=>{
+        const li = document.createElement('LI');
+        li.textContent = p.name;
+        teamPlayersList.appendChild(li);
+    });
+}
+
 function render(){
     renderPlayers();
     renderPlayerDropdown();
@@ -181,11 +201,22 @@ function deletePlayers(pidList){
             S.players.splice(i, 1);
         }
     });
+
+    delPlayersFromTeams(pidList);
 }
 
 function deleteAllPlayers(){
     S.players.length = 0; // svuota array
     S.nextPlayerId = firstId; // reset del nextId
+    S.teams.forEach(t => {
+        t.players.length = 0;
+    });
+}
+
+function delPlayersFromTeams(pidList){
+    S.teams.forEach(t => {
+        t.players = t.players.filter((p) => !pidList.includes(p.id));
+    });
 }
 
 /*======== TEAMS ========*/
@@ -321,6 +352,7 @@ delTeamBtn.addEventListener("click", ()=>{
 });
 
 delAllTeamsBtn.addEventListener("click", ()=>{
+    document.querySelector('#team-players-container h3').textContent = "Giocatori squadra";
     deleteAllTeams();
     render();
 });
@@ -335,7 +367,8 @@ teamsList.addEventListener("click", (event)=>{
     const teamId = Number(li.dataset.id);
 
     if (btn.value === "Mostra"){
-        // logica Mostra per `team`
+        const team = S.teams.find(t => t.id === teamId);
+        renderPlayersOfTeam(team);
     }
     else if (btn.value === "Modifica"){
         // logica Modifica per `team`
