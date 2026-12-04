@@ -141,12 +141,12 @@ nav button.active::after{
     overflow: auto;
 }
 
-#players-team-list{
+#team-players-container{
     overflow-y: scroll;
     padding: 8px;
 }
 
-#players-team-list ul{
+#team-players-list{
     padding-left: 20px;
 }
 
