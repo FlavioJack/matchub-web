@@ -1,3 +1,6 @@
+import {S, createPlayer, deletePlayers, deleteAllPlayers, createTeam, deleteTeams, deleteAllTeams, getSelectedPlayers, createMatch} from "./logic.js";
+import {render, renderPlayersOfTeam} from "./render.js";
+
 
 const playerNameInput = document.querySelector('.player-input');
 const addPlayerBtn = document.querySelector('.add-player-btn');

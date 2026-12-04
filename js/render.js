@@ -2,6 +2,9 @@
 /* ***** Graphics ***** */
 /* ******************** */
 
+import {S} from "./logic.js";
+// export functions needed out of this file render(), renderPlayersOfTeam(team)
+
 const playersList = document.querySelector('.players-list');
 
 const teamsList = document.querySelector('.teams-list');
@@ -11,7 +14,7 @@ const playersDropdown = document.querySelector(".players-dropdown");
 
 const t1Selector = document.querySelector(".team1-selector");
 const t2Selector = document.querySelector(".team2-selector");
-
+const matchesList = document.querySelector('.matches-list');
 
 
 function renderPlayers(){
@@ -96,7 +99,7 @@ function resetDetailsDropdownMenu(){
     playersDetails.open = false;
 }
 
-function renderPlayersOfTeam(team){
+export function renderPlayersOfTeam(team){
     const players = team.players;
     teamPlayersList.textContent = "";
     document.querySelector('#team-players-container h3').textContent = `
@@ -109,7 +112,7 @@ function renderPlayersOfTeam(team){
     });
 }
 
-function render(){
+export function render(){
     renderPlayers();
     renderPlayerDropdown();
     renderTeams();

@@ -1,5 +1,18 @@
+/*
+    in getSelectedPlayers() attualmente leggi 
+    playersDropdown.querySelectorAll('.checkbox:checked') e 
+    in createMatch() leggi dateInput.value. 
+    Quando sposti in logic.js, è più pulito passare 
+    quei valori come parametri alla funzione (es. getSelectedPlayers(dropdownEl) o 
+    direttamente selectedIds, e createMatch(mname, t1, t2, dateValue)), 
+    così logic.js non dipende da variabili del DOM.
+*/
+
+const playersDropdown = document.querySelector(".players-dropdown");
+
 const firstId = 1;
  
+// esportazione nominata (non predefinita)
 const S = {
     players: [],
     teams: [],
@@ -7,7 +20,7 @@ const S = {
     nextPlayerId: firstId,
     nextTeamId: firstId,
     nextMatchId: firstId
-}
+};
 
 /* ******************* */
 /* ***** PLAYERS ***** */
@@ -103,3 +116,5 @@ function createMatch(mname, t1, t2){
         date: new Date(dateInput.value)
     });
 }
+
+export {S, createPlayer, deletePlayers, deleteAllPlayers, createTeam, deleteTeams, deleteAllTeams, getSelectedPlayers, createMatch};
