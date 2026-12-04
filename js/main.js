@@ -39,10 +39,10 @@ const playersDetails = document.querySelector('.players-details');
 const playersDropdown = document.querySelector(".players-dropdown");
 
 const matchNameInput = document.querySelector('.match-input');
-const dateInput = document.querySelector(".match-date");
+const addMatchBtn = document.querySelector('.add-match-btn');
 const t1Selector = document.querySelector(".team1-selector");
 const t2Selector = document.querySelector(".team2-selector");
-const addMatchBtn = document.querySelector('.add-match-btn');
+const dateInput = document.querySelector(".match-date");
 const delMatchBtn = document.querySelector('.del-match-btn');
 const delAllMatchesBtn = document.querySelector('.del-allmatches-btn');
 const matchesList = document.querySelector('.matches-list');
