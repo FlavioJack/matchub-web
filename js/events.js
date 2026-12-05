@@ -18,6 +18,7 @@ const matchNameInput = document.querySelector('.match-input');
 const addMatchBtn = document.querySelector('.add-match-btn');
 const t1Selector = document.querySelector(".team1-selector");
 const t2Selector = document.querySelector(".team2-selector");
+const dateInput = document.querySelector(".match-date");
 
 
 /* ******************* */
@@ -134,7 +135,7 @@ matchNameInput.addEventListener("keydown",(event)=>{
         if(newMatch == ""){
             newMatch = foundTeam1.name + " vs " + foundTeam2.name;
         }
-        createMatch(newMatch, foundTeam1, foundTeam2);
+        createMatch(newMatch, foundTeam1, foundTeam2, dateInput.value);
         render();
         matchNameInput.value = "";
         matchNameInput.focus();
@@ -148,7 +149,7 @@ addMatchBtn.addEventListener("click", ()=>{
     if(newMatch == ""){
         newMatch = foundTeam1.name + " vs " + foundTeam2.name;
     }
-    createMatch(newMatch, foundTeam1, foundTeam2);
+    createMatch(newMatch, foundTeam1, foundTeam2, dateInput.value);
     render();
     matchNameInput.value = "";
     matchNameInput.focus();

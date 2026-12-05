@@ -19,13 +19,9 @@ import "./events.js";
     - render di match
     FIXES:
     
-    - in getSelectedPlayers() attualmente leggi 
-      playersDropdown.querySelectorAll('.checkbox:checked') e 
-      in createMatch() leggi dateInput.value. 
-      Quando sposti in logic.js, è più pulito passare 
-      quei valori come parametri alla funzione (es. getSelectedPlayers(dropdownEl) o 
-      direttamente selectedIds, e createMatch(mname, t1, t2, dateValue)), 
-      così logic.js non dipende da variabili del DOM.
+    - in getSelectedPlayers() attualmente leggo playersDropdown.querySelectorAll('.checkbox:checked') e in createMatch() leggo dateInput.value. 
+      Quando sposto in logic.js, è più pulito passare quei valori come parametri alla funzione (es. getSelectedPlayers(dropdownEl) o 
+      direttamente selectedIds, e createMatch(mname, t1, t2, dateValue)), così logic.js non dipende da variabili del DOM.
 
     - inserire return in tutte le funzioni
     - controllare quando serve arrayfrom
