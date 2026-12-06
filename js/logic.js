@@ -117,4 +117,9 @@ function createMatch(mname, t1, t2, dateInput){
     });
 }
 
-export {S, createPlayer, deletePlayers, deleteAllPlayers, createTeam, deleteTeams, deleteAllTeams, getSelectedPlayers, createMatch};
+function deleteAllMatches(){
+    S.matches.length = 0;
+    S.nextMatchId = firstId;
+}
+
+export {S, createPlayer, deletePlayers, deleteAllPlayers, createTeam, deleteTeams, deleteAllTeams, getSelectedPlayers, createMatch, deleteAllMatches};

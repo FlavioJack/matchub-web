@@ -1,4 +1,4 @@
-import {S, createPlayer, deletePlayers, deleteAllPlayers, createTeam, deleteTeams, deleteAllTeams, getSelectedPlayers, createMatch} from "./logic.js";
+import {S, createPlayer, deletePlayers, deleteAllPlayers, createTeam, deleteTeams, deleteAllTeams, getSelectedPlayers, createMatch, deleteAllMatches} from "./logic.js";
 import {render, renderPlayersOfTeam} from "./render.js";
 
 
@@ -16,6 +16,7 @@ const teamsList = document.querySelector('.teams-list');
 
 const matchNameInput = document.querySelector('.match-input');
 const addMatchBtn = document.querySelector('.add-match-btn');
+const delAllMatchesBtn = document.querySelector('.del-allmatches-btn');
 const t1Selector = document.querySelector(".team1-selector");
 const t2Selector = document.querySelector(".team2-selector");
 const dateInput = document.querySelector(".match-date");
@@ -173,6 +174,12 @@ t2Selector.addEventListener("change", (event) => {
             return;
         opt.disabled = selectedOptId === opt.value;
     });
+});
+
+
+delAllMatchesBtn.addEventListener("click", ()=>{
+    deleteAllMatches();
+    render();
 });
 
 
