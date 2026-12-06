@@ -53,13 +53,8 @@ function renderMatches(){
     matchesList.textContent = "";
     S.matches.forEach(m => {
         const newItem = document.createElement('LI');
-        newItem.setAttribute();
-        newItem.innerHTML = `
-            <label>
-                <input type="checkbox" class="checkbox">
-                ${m.name}
-            </label>
-        `;
+        newItem.textContent = m.name;
+        newItem.setAttribute("data-id", m.id);
         matchesList.appendChild(newItem);
     });
 }
@@ -118,6 +113,6 @@ export function render(){
     renderTeams();
     renderTeamSelector();
     resetDetailsDropdownMenu();
-    //renderMatches();
+    renderMatches();
     console.log(S);
 }

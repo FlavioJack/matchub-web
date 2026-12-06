@@ -118,7 +118,9 @@ teamsList.addEventListener("click", (event)=>{
         renderPlayersOfTeam(team);
     }
     else if (btn.value === "Modifica"){
-        // logica Modifica per `team`
+        /*
+            prendi i giocatori selezionati
+        */
     }
 });
 
