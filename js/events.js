@@ -137,7 +137,7 @@ matchNameInput.addEventListener("keydown",(event)=>{
         if(newMatch == ""){
             newMatch = foundTeam1.name + " vs " + foundTeam2.name;
         }
-        createMatch(newMatch, foundTeam1, foundTeam2, dateInput.value);
+        createMatch(newMatch, foundTeam1, foundTeam2, dateInput);
         render();
         matchNameInput.value = "";
         matchNameInput.focus();
@@ -151,7 +151,7 @@ addMatchBtn.addEventListener("click", ()=>{
     if(newMatch == ""){
         newMatch = foundTeam1.name + " vs " + foundTeam2.name;
     }
-    createMatch(newMatch, foundTeam1, foundTeam2, dateInput.value);
+    createMatch(newMatch, foundTeam1, foundTeam2, dateInput);
     render();
     matchNameInput.value = "";
     matchNameInput.focus();

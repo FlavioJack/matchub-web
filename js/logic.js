@@ -108,12 +108,12 @@ function getSelectedPlayers(){
 /* ***** MATCHES ***** */
 /* ******************* */
 
-function createMatch(mname, t1, t2, date){
+function createMatch(mname, t1, t2, dateInput){
     S.matches.push({
         id: S.nextMatchId++,
         name: mname,
         teams: [t1, t2],
-        date: new Date(date)
+        date: dateInput.value ? new Date(dateInput.value) : new Date()
     });
 }
 
